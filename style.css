@@ -1,0 +1,1397 @@
+/*----*/
+/*- CLASSE GERAIS -*/
+/*----*/
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--body_background);
+}
+
+section{
+    padding: 16vh 11vw;
+}
+
+/*--------------------------------------------------*/
+/*- MUDANÇA DE COR DE MODO CLARO PARA MODO ESCURO -*/
+/*--------------------------------------------------*/
+
+:root{
+  --body_background: #f4f4f4;
+  --header_background: rgba(255, 255, 255, 0.85);
+  --about_background: #eeeeee;
+  --cor_primaria: #57c990;
+  --cor_secundaria: #71bb83;
+  --cor_terciaria: #161616;
+  --quarta_cor: #eeeeee;
+  --quinta_cor: #ffffff;
+  --sexta_cor: #f0e4d7;
+  --setima_cor: #e1cfa2;
+  --titulo: #000000;
+  --subtitulo: #111111;
+  --letra: #141414;
+  --cor_portifolio: #000000;
+  --cor_git: rgba(255, 255, 255, 0.25);
+}
+
+.dark-mode{
+  --body_background: #080808;
+  --header_background: rgba(17, 17, 17, 1);
+  --about_background: #1b1b1b;
+  --cor_primaria: #1aa36f;
+  --cor_secundaria: #60dfae;
+  --cor_terciaria: #ccb480;
+  --quarta_cor: #111111;
+  --quinta_cor: #0c0c0c;
+  --sexta_cor: #0b130d;
+  --setima_cor: #111111;
+  --titulo: #ffffff;
+  --subtitulo: #e9e9e9;
+  --letra: #dadada;
+  --cor_portifolio: #ffffff;
+  --cor_git: rgba(35, 35, 35, 0.85);
+}
+
+body.dark-mode .secao-banner {
+  background-image: url("src/img/adrien-olichon.jpg");
+}
+
+/*---------------*/
+/* HEADER NORMAL */
+/*---------------*/
+
+header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: transparent;
+  color: black;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4vh 5vw;
+  transition: 0.5s , box-shadow 0.3s ease;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  box-sizing: border-box;
+}
+
+/* NOME DO CRIADOR DO PORTIFÒLIO */
+
+.header_titulo{
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 2vw;
+  font-weight: 500;
+  color: white;
+}
+
+/* LINKS DE NAVEGAÇÂO */
+
+.navegacao_entre_paginas{
+  width: 35vw;
+  display: flex;
+  justify-content: space-between;
+}
+
+header nav div {
+  color: inherit;
+  text-decoration: none;
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  font-size: 1.3vw;
+  cursor: pointer;
+  color: var(--letra);
+}
+
+/* MUDANÇA DE MODO CLARO PARA MODO ESCURO */
+
+.mudar_modo_claro_modo_escuro{
+  width: 2.33vw;
+  height: 5vh;
+  display: block;
+  position: relative;
+  border-radius: 0.7vw;
+  border: 0.2vw solid var(--subtitulo);
+  transition: 0.5s;
+}
+
+.mudar_modo_claro_modo_escuro>svg{
+  fill: var(--letra);
+  color: var(--letra);
+}
+
+.mudar_modo_site{
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  position: absolute;
+  z-index: 2;
+}
+
+/* ICONES DO MODO ESCURO E MODO CLARO */
+
+.icon-moon, .icon-sun{
+  height: 80%;
+  width: 80%;
+  fill: #000;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.icon-sun{
+  z-index: -99;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.icon-moon{
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+
+}
+
+/* MUDAR A COR E OS ICONES QUANDO MUDA DE MODO CLARO E MODO ESCURO */
+
+.mudar_modo_claro_modo_escuro:hover{
+  background-color: black;
+  transition: 0.5s;
+  transform: rotate(45deg);
+}
+
+.mudar_modo_claro_modo_escuro:hover>svg{
+  fill: white;
+  color: white;
+}
+
+.mudar_modo_site:checked~.icon-moon{
+  z-index: -99;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.mudar_modo_site:checked+.icon-sun{
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* HEADER APÓS SCROLL */
+
+header.rolagem {
+  background-color: var(--header_background);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  padding: 2vh 5vw;
+}
+
+header.rolagem h1{
+  color: var(--cor_portifolio);
+}
+
+/*------------------------------------------*/
+/*- SEÇÃO INICIAL PORTIFOLIO INTRODUTORIA -*/
+/*-----------------------------------------*/
+
+#portifolio-home{
+  background-image: url(src/img/emile-perron-background-img-home.jpg);
+  background-position: center;
+  background-size: cover;
+  height: 120vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25vh 38vw 40vh 4vw;
+  box-sizing: border-box;
+}
+
+#portifolio-title-home{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 10vw;
+  letter-spacing: 1.5vw;
+  color: #2a6e47;
+}
+
+#portifolio-text-home{
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 1.25vw;
+  font-weight: 400;
+  color: var(--letra);
+}
+
+#see-more{
+  text-decoration: none;
+  color: black;
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.4vw;
+  font-weight: 700;
+  background-color: #1d7953;
+  width: 6.8vw;
+  color: white;
+  padding: 1.3vh 2vw;
+  border-radius: 1.2vw;
+}
+
+/*--------------------------------------*/
+/*- SEÇÃO SOBRE MIM PORTIFÓLIO E LINKS -*/
+/*--------------------------------------*/
+
+#about_me_section{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    background-color: var(--about_background);
+}
+
+/* FOTO SOBRE MIM */
+
+#about_me_photo{
+    background-image: url(src/img/photo_creator_website_light.jfif);
+    background-position: center;
+    background-size: cover;
+    width: 22vw;
+    height: 60vh;
+    min-width: 250px;
+}
+
+/*TEXTO FALANDO SOBRE GUILHERME */
+
+#escrita_sobre_mim{
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+  padding: 2vh 3vw;
+  box-sizing: border-box;
+}
+
+/* REDES SOCIAIS */
+
+#my_network_area{
+  order: 2;
+  padding: 2vh 0 0 0;
+}
+
+#my_network_title{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.7vw;
+  background-color: rgb(13, 189, 71);
+  margin-bottom: 1vh;
+  box-sizing: border-box;
+  padding-left: 2vw;
+  color: var(--titulo);
+}
+
+#my_network{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  height: 10vh;
+}
+
+#my_network>li{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.5vw;
+  font-weight: 600;
+  line-height: 5vh;
+  border-bottom: 1px solid var(--letra);
+  color: var(--letra);
+  width: 10vw;
+  letter-spacing: 0.5vw;
+  cursor: pointer;
+}
+
+/* TEXTO SOBRE */
+
+#text_about_me{
+  order: 1;
+  padding: 1vh 0;
+}
+
+#text_about_me_subtitle{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.3vw;
+  margin-bottom: 0.5vh;
+  color: var(--subtitulo);
+}
+
+#text_about_me_title{
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 1.5vw;
+  margin-bottom: 1.5vh;
+  color: var(--letra);
+}
+
+#texto_sobre_mim{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.3vw;
+  color: var(--letra);
+}
+
+/*--------------------------------------------*/
+/*- SEÇÂO DO FILOSOFO E SUA FRASE FILOSOFICA -*/
+/*--------------------------------------------*/
+
+#filosofia_secao{
+  background-image: url(src/img/adrien-olichon.jpg);
+  background-position: center;
+  background-size: cover;
+  padding: 7vh 11vw;
+}
+
+#filosofia{
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 1.2vw;
+    padding: 6vh 3vw;
+    width: 55vw;
+    height: 40vh;
+}
+
+#filosofia>img{
+    height: 100%;
+}
+
+/* FRASE DO FILOSOFO */
+
+#frase_filosofica{
+    width: 30vw;
+}
+
+#frase_filosofica>div{
+    display: flex;
+    justify-content: space-between;
+    color: var(--letra);
+}
+
+#frase_filosofica>div>span{
+    font-family: "Afacad";
+    font-weight: 600;
+    font-size: 3.2vw;
+    line-height: 1.6vh;
+}
+
+#frase_filosofica p{
+    font-family: 'Montserrat';
+    font-size: 1.25vw;
+    padding: 0 2vw;
+    box-sizing: border-box;
+    color: var(--titulo);
+}
+
+/*--------------------------------------------------------*/
+/*- SEÇÂO EM CONJUNTO ( HISTÒRICO DE VIDA E SOFT SKILLS) -*/
+/*--------------------------------------------------------*/
+
+#secao_historico_soft_Skills{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2vh 4vw;
+}
+
+.meu_historico_soft_titulo{
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 1.6vw;
+  font-weight: 500;
+  margin-bottom: 5vh;
+  color: var(--titulo);
+}
+
+/* SEÇAO DO MEU HISTÒRICO DE VIDA */
+
+#historico{
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2vh;
+}
+
+.historico_vida_local{
+  background-color: var(--quinta_cor);
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.5);
+  border-radius: 0.5vw;
+  box-sizing: border-box;
+  padding: 2vh 1.5vw;
+  height: 15vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.historico_vida_local>h3{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.4vw;
+  color: var(--subtitulo);
+}
+
+.historico_vida_local>h4{
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 1.3vw;
+  font-weight: 500;
+  color: var(--titulo);
+}
+
+.historico_vida_local>p{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.3vw;
+  font-weight: 500;
+  color: var(--titulo);
+}
+
+/* SEÇÂO DAS MINHAS SOFT SKILLS */
+
+#skill-soft-container{
+  display: flex;
+  height: 80%;
+  width: 70%;
+}
+
+#prev-soft{
+  transform: rotate(180deg);
+}
+
+
+#next-soft, #prev-soft{
+  width: 10%;
+  border: 2px solid var(--cor_terciaria);
+  border-radius: 0.7vw;
+  background-color: transparent;
+  cursor: pointer;
+  fill: var(--cor_terciaria);
+}
+
+#next-soft svg, #prev-soft svg{
+  width: 80%;
+}
+
+#slider{
+  width: 80%;
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+  padding: 3vh 2vw;
+  background-color: var(--quarta_cor);
+}
+
+.slides{
+  height: 80%;
+  width: 75%;
+  opacity: 0;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  transition: opacity 0.4s;
+}
+
+.active-soft{
+  opacity: 1;
+}
+
+.slides>div{
+  height: 7vh;
+  width: 5vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2vh;
+}
+
+.slides svg{
+  width: 70%;
+  fill: var(--subtitulo);
+}
+
+.slides h3{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.5vw;
+  font-size: 400;
+  margin-bottom: 2vh;
+  color: var(--titulo);
+}
+
+.slides p{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.3vw;
+  font-size: 400;
+  margin-bottom: 2vh;
+  color: var(--letra);
+}
+
+
+/*-----------------------------------------------------*/
+/*- SEÇÂO PORCENTAGEM DE LINGUAGENS USADAS NOS GITHUB -*/
+/*-----------------------------------------------------*/
+
+#github_secao{
+  background: linear-gradient(135deg, var(--setima_cor), var(--sexta_cor));
+  padding: 7vh 11vw;
+}
+
+.github_skills-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 55vw;
+  margin-left: auto;
+  background: var(--cor_git); /* leve transparência */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* compatibilidade Safari */
+  border-radius: 1.2vw;
+  padding: 6vh 3vw;
+  height: 40vh;
+}
+
+.github_section-title{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.7vw;
+  font-weight: 500;
+  color: var(--titulo);
+}
+
+.github_skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vw;
+}
+
+.github_skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75vw;
+}
+
+.github_skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.github_skill-name {
+  font-size: 1.1vw;
+  font-weight: 600;
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  color: var(--subtitulo);
+}
+
+.github_skill-level {
+  font-size: 1vw;
+  font-family: 'Afacad';
+  color: var(--letra);
+}
+
+.github_skill-bars {
+  display: flex;
+  gap: 0.5vw;
+  height: 1.8vh;
+  background-color: var(--bg-primary);
+  border-radius: 4vw;
+  overflow: hidden;
+}
+
+.github_skill-bar {
+  background-color: var(--color, var(--accent));
+  border-radius: 4vw;
+  transition: width 0.3s ease;
+}
+
+/*----*/
+/*- AMOSTRA DE PROJETOS FEITOS E PORSTOS NO GITHUB -*/
+/*----*/
+
+#projetos_feitos_local{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(100px, 1fr);
+  gap: 1.8vw;
+  padding: 10vh 4vw;
+  align-items: start;
+}
+
+#detalhamento_projetos{
+  padding-bottom: 6vh;
+}
+
+#detalhamento_projetos>h2{
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 1.7vw;
+  font-weight: 500;
+  margin-bottom: 6vh;
+  color: var(--titulo);
+}
+
+#detalhamento_projetos>p{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.4vw;
+  font-weight: 400;
+  padding-bottom: 5vh;
+  color: var(--letra);
+}
+
+#detalhamento_projetos>span{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.45vw;
+  font-weight: 500;
+  display: flex;
+  width: auto;
+  align-items: flex-end;
+}
+
+#detalhamento_projetos a{
+  color: var(--cor_terciaria);
+  text-decoration: var(--cor_terciaria) underline;
+}
+
+#mais_projetos_seta>svg{
+  width: 100%;
+  height: 100%;
+}
+
+.projetos_feitos{
+  grid-row: span 2; 
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e0e0e0;
+  aspect-ratio: 6/5;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.projetos_feitos:hover{
+  transform: scale(1.05);
+  transition: 0.5s;
+  box-shadow: 4px 4px 8px rgba(0,0,0,1);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0,0, 0.6));
+}
+
+.projetos_feitos>img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-overlay{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  padding: 5vh 3vw;
+  box-sizing: border-box;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.project-overlay>h3{
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 1.5vw;
+  font-weight: 500;
+  margin-bottom: 1.3vh;
+}
+
+.project-overlay>p{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.4vw;
+  font-weight: 400;
+}
+
+.projetos_feitos:hover .project-overlay {
+    transform: translateY(0);
+}
+
+/*---*/
+/*- PARTES DAS MINHAS HABILIDADES ( FERRAMENTAS GOOGLE E LINGUAGENS ) -*/
+/*---*/
+
+.secao_minhas_habilidades{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 18vh repeat(3, auto);
+  column-gap: 2.5vw;
+}
+
+.minhas_habilidades_titulo{
+  grid-column: 1 / 3;
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 1.8vw;
+  font-weight: 500;
+  color: var(--titulo);
+}
+
+.minhas_habilidades_google{
+  grid-row: 2 / 4;
+}
+
+.minhas_habilidades_subtitulo{
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 1.5vw;
+  font-weight: 600;
+  margin-bottom: 3vh;
+  color: var(--subtitulo);
+}
+
+.minhas_habilidades_google_texto{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.45vw;
+  margin-bottom: 2vh;
+  color: var(--letra);
+}
+
+.minhas_habilidades_google_tipo{
+  list-style: none;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 12vw;
+}
+
+.minhas_habilidades_google_ferramentas{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.4vw;
+  line-height: 6vh;
+  color: var(--letra);
+}
+
+.tipos_ferrramenta_google{border-bottom: 2px solid var(--letra);}
+
+.minhas_habilidades_linguagem{
+  grid-row: 3 / 5;
+}
+
+#minhas_habilidades_linguagem_codigo{
+  display: none;
+}
+
+#minhas_habilidades_programacao{
+  grid-row: 3 / 5;
+}
+
+#minhas_habilidades_linguagem_porcentagem {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    z-index: -70;
+  }
+
+  #minhas_habilidades_linguagem_porcentagem.show {
+    opacity: 1;
+    z-index: 1;
+  }
+
+#texto_copiar{
+  background: #161b22;
+  border-radius: 10px;
+  padding: 25px;
+  line-height: 1.6;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  overflow-x: auto;
+  overflow-y: auto;
+  height: 60vh;
+  grid-row: 3 / 5;
+  font-size: 1.2vw;
+
+}
+.tag { color: #7ee787; }
+.attr { color: #79c0ff; }
+.value { color: #ffa657; }
+.text { color: #c9d1d9; }
+
+
+/* Gráfico de Barras Verticais */
+.bars {
+    display: flex;
+    justify-content: space-around; /* Distribuir uniformemente */
+    align-items: flex-end; /* Alinha as barras à base */
+    gap: 15px;
+    height: 60vh; /* Altura do contêiner para as barras */
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 5px;
+}
+
+.bar {
+    width: clamp(30px, 3.4vw, 45px); /* Largura da barra ajustada */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; /* Alinha o conteúdo (etiqueta) ao fundo da barra */
+    height: 100%; /* Ocupa a altura total do contêiner .bars */
+}
+
+.bar_ling {
+    width: 100%;
+    border-radius: 10px 10px 0 0; /* Arredondado apenas no topo */
+    text-align: center;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: bold;
+    font-size: clamp(0.8rem, 1.4vw, 1.1rem);
+    font-family: 'Afacad', Arial, Helvetica, sans-serif;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 0.3vw;
+    box-sizing: border-box;
+    color: white;
+    transition: height 0.5s ease; /* Adicionado transição para a animação */
+}
+
+.bar-porcentagem {
+    font-family: 'Afacad', sans-serif;
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+    font-weight: 500;
+    margin-top: 10px; /* Espaçamento entre a barra e a porcentagem */
+    color: var(--letra);
+}
+
+/* Alturas e cores individuais - **CORRIGIDO O USO DE VH** */
+/* Agora, a altura (height) da barra deve ser uma porcentagem (ex: 80%)
+   relativa ao seu contêiner (.bar), que tem 100% da altura de .bars (60vh). */
+.html { height: 80%; background: #ff6600; } /* 80% do 60vh container */
+.js { height: 70%; background: #ffea00; color: black; }
+.csharp { height: 40%; background: #a259ff; }
+.mysql { height: 55%; background: #0099ff; }
+.css { height: 35%; background: #0077ff; }
+.linux { height: 50%; background-color: rgb(7, 221, 0)}
+
+/*--------------------*/
+/*- SEÇÂO DE CONTATO -*/
+/*--------------------*/
+
+#secao_contato{
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+#informacoes_contato{
+  padding: 2vh 2vw;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: 30vw;
+  height: 100%;
+  gap: 2vh 1vw;
+}
+
+.contact_rede{
+  width: 100%;
+  height: 100%;
+  background-color: var(--cor_primaria);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 4vh 0;
+  border-radius: .4vw;
+}
+
+.contact_rede>div{
+  width: 5vw;
+  height: 10.5vh;
+  background-color: rgb(255, 255, 255);
+  border-radius: 5vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2vh;
+}
+
+.contact_rede svg{
+  width: 80%;
+}
+
+.contact_rede h3{
+  font-family: 'Afacad', Arial, Helvetica, sans-serif;
+  font-size: 1.7vw;
+  font-weight: 400;
+  color: white;
+}
+
+#enviar_mensagem{
+  background-color: var(--cor_secundaria);
+  width: 60%;
+  box-sizing: border-box;
+  padding: 7vh 4vw 10vh 4vw;
+  border-radius: 1.5vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr 1fr 4fr 1fr;
+  gap: 2vh 1vw;
+}
+
+#enviar_mensagem input{
+  border-radius: 0.7vw;
+}
+
+#area_nome{
+  grid-column: span 2;
+}
+
+#area_mensagem{
+  grid-column: span 2;
+}
+
+#area_enviar{
+  grid-column: span 2;
+}
+
+/*----------------------------------*/
+/*- RESPONSIVIDADE (MEDIA QUERIES) -*/
+/*----------------------------------*/
+
+/* 1. Desktop Pequeno/Laptop (Max-Width: 1200px) */
+@media screen and (max-width: 1200px) {
+    /* AJUSTES GERAIS */
+    section {
+        padding: 14vh 8vw; /* Ajusta o padding */
+    }
+
+    /* HEADER */
+    .header_titulo {
+        font-size: 2.5vw;
+    }
+
+    .navegacao_entre_paginas {
+        width: 45vw; /* Aumenta a largura da navegação para caber em telas menores */
+    }
+
+    header nav div {
+        font-size: 1.5vw;
+    }
+
+    /* SEÇÃO HOME */
+    #portifolio-home {
+        padding: 25vh 20vw 40vh 8vw;
+    }
+    
+    #portifolio-title-home {
+        font-size: 12vw;
+    }
+
+    /* SEÇÃO SOBRE MIM */
+    #about_me_photo {
+        width: 30vw;
+        height: 50vh;
+    }
+
+    #my_network > li {
+        width: 15vw;
+    }
+    
+    /* SEÇÃO FILOSOFIA */
+    #filosofia {
+        width: 70vw;
+    }
+
+    /* SEÇÃO HISTÓRICO E SOFT SKILLS */
+    #skill-soft-container {
+        width: 85%;
+    }
+
+    /* SEÇÃO GITHUB */
+    .github_skills-content {
+        width: 70vw;
+    }
+    
+    .github_skill-name {
+        font-size: 1.3vw;
+    }
+
+    /* SEÇÃO PROJETOS */
+    #projetos_feitos_local {
+        padding: 8vh 4vw;
+    }
+    
+    .projetos_feitos {
+        aspect-ratio: 5/4;
+    }
+
+    /* SEÇÃO CONTATO */
+    #informacoes_contato {
+        width: 40vw;
+    }
+
+    #enviar_mensagem {
+        width: 55%;
+    }
+}
+
+/* 2. Tablet (Max-Width: 1024px) */
+@media screen and (max-width: 1024px) {
+    /* HEADER */
+    .header_titulo {
+        font-size: 3vw;
+    }
+
+    .navegacao_entre_paginas {
+        width: 50vw;
+    }
+    
+    header nav div {
+        font-size: 1.7vw;
+    }
+    
+    /* SEÇÃO HOME */
+    #portifolio-home {
+        padding: 20vh 10vw 30vh 8vw;
+        height: 110vh;
+    }
+
+    #portifolio-title-home {
+        font-size: 14vw;
+        letter-spacing: 2vw;
+    }
+
+    #portifolio-text-home {
+        font-size: 2vw;
+    }
+
+    #see-more {
+        font-size: 2vw;
+        width: 10vw;
+    }
+
+    /* SEÇÃO SOBRE MIM */
+    #about_me_photo {
+        width: 35vw;
+    }
+
+    #my_network > li {
+        width: 18vw;
+        font-size: 2vw;
+    }
+
+    /* SEÇÃO FILOSOFIA */
+    #filosofia {
+        width: 100%;
+        padding: 5vh 3vw;
+    }
+
+    #frase_filosofica {
+        width: 45vw;
+    }
+    
+    #frase_filosofica > div > span {
+        font-size: 4vw;
+    }
+
+    #frase_filosofica p {
+        font-size: 1.5vw;
+    }
+
+    /* SEÇÃO GITHUB */
+    .github_skills-content {
+        width: 85vw;
+        padding: 5vh 4vw;
+    }
+
+    /* SEÇÃO CONTATO */
+    #secao_contato {
+        flex-direction: column;
+        height: auto;
+        padding: 8vh 8vw;
+    }
+
+    #informacoes_contato {
+        width: 100%;
+        height: 40vh;
+        margin-bottom: 5vh;
+    }
+
+    #enviar_mensagem {
+        width: 100%;
+        padding: 5vh 5vw;
+    }
+}
+
+/* 3. Tablet Portrait (Max-Width: 768px) - Foco em coluna única e tamanhos móveis */
+@media screen and (max-width: 768px) {
+    /* AJUSTES GERAIS */
+    section {
+        padding: 10vh 5vw; 
+    }
+
+    .meu_historico_soft_titulo, .minhas_habilidades_titulo, .github_section-title {
+        font-size: 5.5vw; 
+        margin-bottom: 3vh;
+    }
+
+    /* HEADER - Mobile Style */
+    header {
+        padding: 3vh 5vw;
+        justify-content: space-between;
+    }
+
+    .header_titulo {
+        font-size: 6vw;
+    }
+
+    .navegacao_entre_paginas {
+        display: none; /* Esconde a navegação */
+    }
+
+    .mudar_modo_claro_modo_escuro {
+        width: 8vw;
+        height: 4vh;
+        border-radius: 2vw;
+    }
+
+    /* SEÇÃO HOME */
+    #portifolio-home {
+        padding: 30vh 5vw 10vh 5vw; 
+        height: 100vh;
+    }
+
+    #portifolio-title-home {
+        font-size: 15vw;
+    }
+
+    #portifolio-text-home {
+        font-size: 4vw;
+        max-width: 90vw;
+    }
+
+    #see-more {
+        font-size: 5vw;
+        width: auto;
+        padding: 2vh 4vw;
+    }
+
+    /* SEÇÃO SOBRE MIM */
+    #about_me_section {
+        flex-direction: column;
+        padding: 8vh 5vw;
+    }
+
+    #about_me_photo {
+        width: 100%;
+        height: 40vh;
+    }
+
+    #my_network_title {
+        font-size: 5vw;
+    }
+
+    #my_network > li {
+        font-size: 4vw;
+        width: 40vw; 
+    }
+
+    #text_about_me_subtitle, #text_about_me_title, #texto_sobre_mim {
+        font-size: 4vw;
+    }
+
+    /* SEÇÃO FILOSOFIA */
+    #filosofia {
+        flex-direction: column;
+        height: auto;
+    }
+
+    #filosofia > img {
+        height: 20vh;
+        margin-bottom: 3vh;
+    }
+
+    #frase_filosofica {
+        width: 100%;
+    }
+
+    #frase_filosofica > div > span {
+        font-size: 8vw;
+    }
+
+    #frase_filosofica p {
+        font-size: 4.5vw;
+        padding: 0;
+    }
+
+    /* SEÇÃO HISTÓRICO E SOFT SKILLS */
+    #secao_historico_soft_Skills {
+        grid-template-columns: 1fr; 
+    }
+
+    #skill-soft-container {
+        width: 100%;
+        height: 35vh;
+    }
+    
+    .historico_vida_local > h3, .historico_vida_local > h4, .historico_vida_local > p {
+        font-size: 4vw;
+    }
+
+    /* SEÇÃO GITHUB */
+    .github_skills-content {
+        width: 100%;
+        height: auto;
+        padding: 4vh 5vw;
+    }
+
+    .github_skill-name {
+        font-size: 4vw;
+    }
+
+    .github_skill-level {
+        font-size: 3.5vw;
+    }
+
+    /* SEÇÃO HABILIDADES (GOOGLE E BARRAS) */
+    .secao_minhas_habilidades {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 5vh;
+    }
+
+    .minhas_habilidades_subtitulo, .minhas_habilidades_google_texto, .minhas_habilidades_google_ferramentas {
+        font-size: 4vw;
+    }
+
+    #texto_copiar {
+        display: none; 
+    }
+
+    .bars {
+        height: 40vh; 
+    }
+
+    .bar_ling {
+        font-size: 3vw;
+    }
+
+    .bar-porcentagem {
+        font-size: 4vw;
+    }
+
+    /* SEÇÃO PROJETOS */
+    #projetos_feitos_local {
+        grid-template-columns: 1fr; 
+        padding: 8vh 5vw;
+    }
+
+    #detalhamento_projetos > h2, #detalhamento_projetos > p, #detalhamento_projetos a {
+        font-size: 5vw;
+    }
+    
+    .projetos_feitos {
+        aspect-ratio: 4/3; 
+    }
+    
+    .project-overlay > h3, .project-overlay > p {
+        font-size: 4.5vw;
+    }
+
+    /* SEÇÃO CONTATO */
+    #informacoes_contato {
+        width: 100%;
+        height: 40vh;
+        gap: 3vh 3vw;
+    }
+
+    .contact_rede > div {
+        width: 12vw;
+        height: 6vh;
+    }
+
+    .contact_rede h3 {
+        font-size: 4vw;
+    }
+
+    #enviar_mensagem {
+        grid-template-columns: 1fr; 
+    }
+
+    #enviar_mensagem input, #area_enviar {
+        grid-column: 1 / 2;
+        padding: 2.5vh 3vw;
+        border-radius: 2vw;
+        height: auto;
+        font-size: 4vw;
+    }
+}
+
+/* 4. Celular Grande (Max-Width: 600px) */
+@media screen and (max-width: 600px) {
+    /* SEÇÃO SOBRE MIM */
+    #my_network > li {
+        width: 50vw; /* Garante que os links de rede ocupem mais espaço */
+    }
+
+    /* SEÇÃO FILOSOFIA */
+    #filosofia > img {
+        height: 15vh;
+    }
+
+    /* SEÇÃO CONTATO */
+    #informacoes_contato {
+        height: auto;
+        gap: 2vh;
+    }
+
+    .contact_rede {
+        padding: 3vh 0;
+    }
+
+    .contact_rede > div {
+        width: 15vw;
+        height: 7vh;
+    }
+
+    .contact_rede h3 {
+        font-size: 5vw;
+    }
+}
+
+/* 5. Celular Pequeno (Max-Width: 480px) - Coluna única no contato */
+@media screen and (max-width: 480px) {
+    
+    /* HEADER */
+    .mudar_modo_claro_modo_escuro {
+        width: 10vw;
+    }
+
+    /* SEÇÃO HOME */
+    #portifolio-title-home {
+        font-size: 18vw;
+    }
+
+    /* SEÇÃO CONTATO */
+    #informacoes_contato {
+        grid-template-columns: 1fr; /* Coluna única para as redes sociais */
+    }
+
+    /* HISTÓRICO E SOFT SKILLS */
+    #skill-soft-container {
+        width: 100%; /* Ocupa a largura total */
+    }
+
+    #slider {
+        width: 75%;
+    }
+
+    #next-soft, #prev-soft {
+        width: 12.5%;
+    }
+}
+
+
+
+
+
+
